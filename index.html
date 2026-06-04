@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membuat Lampu lalu lintas</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+        }
+
+        .container{
+            background-color:black;
+            padding: 30px;
+            border-radius: 16px;
+            display: grid;
+            justify-content: center;
+            align-items: center;
+            width: auto;
+            gap: 8px;
+        }
+
+        .bullet{
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+
+        .bg-not-aktif-red{
+            background: #3a2424;
+        }
+
+        .bg-not-aktif-yellow{
+            background: #6f6824;
+        }
+
+        .bg-not-aktif-green{
+            background: #1d351d;
+        }
+        .bg-red-aktif{
+            background: #FF0000 ;
+        }
+
+        .bg-yellow-aktif{
+            background: yellow;
+        }
+
+        .bg-green-aktif{
+            background: #0cf20c;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bullet bg-not-aktif-red bg-red-aktif">
+            
+        </div>
+
+        <div class="bullet bg-not-aktif-yellow">
+
+        </div>
+        <div class="bullet bg-not-aktif-green">
+        </div>
+    </div>
+
+    <script>
+        const red = document.querySelector('.bg-not-aktif-red')
+        const yellow = document.querySelector('.bg-not-aktif-yellow') 
+        const green = document.querySelector('.bg-not-aktif-green') 
+        window.setTimeout(()=>{
+            red.classList.remove('bg-red-aktif')
+            yellow.classList.add('bg-yellow-aktif')
+
+            window.setTimeout(()=>{
+                yellow.classList.remove('bg-yellow-aktif')
+                green.classList.add('bg-green-aktif')
+
+                window.setTimeout(()=>{
+                    green.classList.remove('bg-green-aktif')
+                    red.classList.add('bg-red-aktif')
+                }, 3000)
+            }, 2000)
+        }, 3000)
+    </script>
+</body>
+</html>
