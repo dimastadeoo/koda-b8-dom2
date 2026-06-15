@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Membuat Lampu lalu lintas</title>
     <style>
-        *{
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        body{
+
+        body {
             font-family: Arial, Helvetica, sans-serif;
             display: flex;
             justify-content: center;
@@ -19,8 +21,8 @@
             background-color: #f0f2f5;
         }
 
-        .container{
-            background-color:black;
+        .container {
+            background-color: black;
             padding: 30px;
             border-radius: 16px;
             display: grid;
@@ -30,68 +32,123 @@
             gap: 8px;
         }
 
-        .bullet{
+        .bullet {
             width: 100px;
             height: 100px;
             border-radius: 50%;
         }
 
-        .bg-not-aktif-red{
+        .bg-not-aktif-red {
             background: #3a2424;
         }
 
-        .bg-not-aktif-yellow{
+        .bg-not-aktif-yellow {
             background: #6f6824;
         }
 
-        .bg-not-aktif-green{
+        .bg-not-aktif-green {
             background: #1d351d;
         }
-        .bg-red-aktif{
-            background: #FF0000 ;
+
+        .bg-red-aktif {
+            background: #FF0000;
         }
 
-        .bg-yellow-aktif{
+        .bg-yellow-aktif {
             background: yellow;
         }
 
-        .bg-green-aktif{
+        .bg-green-aktif {
             background: #0cf20c;
         }
 
+        .traffic-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pole {
+            width: 28px;
+            height: 180px;
+            background: #333;
+        }
+
+        .base {
+            width: 140px;
+            height: 32px;
+            background: #222;
+            border-radius: 8px 8px 0 0;
+        }
     </style>
 </head>
+
 <body>
     <div class="container">
         <div class="bullet bg-not-aktif-red bg-red-aktif">
-            
+
         </div>
 
         <div class="bullet bg-not-aktif-yellow">
 
         </div>
-        <div class="bullet bg-not-aktif-green">
+        <div id="green" class="bullet bg-not-aktif-green">
         </div>
     </div>
 
     <script>
-        const red = document.querySelector('.bg-not-aktif-red')
-        const yellow = document.querySelector('.bg-not-aktif-yellow') 
-        const green = document.querySelector('.bg-not-aktif-green') 
-        window.setTimeout(()=>{
-            red.classList.remove('bg-red-aktif')
-            yellow.classList.add('bg-yellow-aktif')
+        const red = document.querySelector(".bg-not-aktif-red");
+        const yellow = document.querySelector(".bg-not-aktif-yellow");
+        const green = document.getElementById("green");
+        const container = document.querySelector(".container");
 
-            window.setTimeout(()=>{
-                yellow.classList.remove('bg-yellow-aktif')
-                green.classList.add('bg-green-aktif')
+        // Membuat wrapper utama
+        const trafficWrapper = document.createElement("div");
+        trafficWrapper.setAttribute("class", "traffic-wrapper");
 
-                window.setTimeout(()=>{
-                    green.classList.remove('bg-green-aktif')
-                    red.classList.add('bg-red-aktif')
-                }, 3000)
-            }, 2000)
-        }, 3000)
+        // Membuat tiang
+        const pole = document.createElement("div");
+        pole.setAttribute("class", "pole");
+
+        // Membuat alas
+        const base = document.createElement("div");
+        base.setAttribute("class", "base");
+
+        // Memindahkan container lampu ke dalam wrapper
+        document.body.prepend(trafficWrapper);
+
+        // Menambahkan lampu, tiang, dan alas ke wrapper
+        trafficWrapper.append(container);
+        trafficWrapper.append(pole);
+        trafficWrapper.append(base);
+
+        function resetLights() {
+            red.classList.remove("bg-red-aktif");
+            yellow.classList.remove("bg-yellow-aktif");
+            green.classList.remove("bg-green-aktif");
+        }
+
+        function startTrafficLight() {
+            resetLights();
+            red.classList.add("bg-red-aktif");
+
+            window.setTimeout(() => {
+                resetLights();
+                yellow.classList.add("bg-yellow-aktif");
+
+                window.setTimeout(() => {
+                    resetLights();
+                    green.classList.add("bg-green-aktif");
+
+                    window.setTimeout(() => {
+                        startTrafficLight();
+                    }, 3000);
+                }, 2000);
+            }, 3000);
+        }
+
+        startTrafficLight();
     </script>
 </body>
+
 </html>
