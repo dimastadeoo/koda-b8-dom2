@@ -5,7 +5,7 @@ const container = document.querySelector(".container");
 
 // Membuat wrapper utama
 const trafficWrapper = document.createElement("div");
-trafficWrapper.setAttribute("class", "traffic-wrapper");
+trafficWrapper.setAttribute("id", "traffic-wrapper");
 
 // Membuat tiang
 const pole = document.createElement("div");
